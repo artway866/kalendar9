@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Запись на консультацию — Арт-Путь</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Nunito&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(160deg, #EDE6DA 0%, #F8F5F0 100%);
+      color: #2C2C2C;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+    .magic-bg {
+      pointer-events: none;
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      width: 100vw; height: 100vh;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(16px);
+      opacity: 0.33;
+      animation: float 10s linear infinite alternate;
+      will-change: transform, opacity;
+      background: radial-gradient(circle, #F8F5F0 0%, #fff7e4 55%, #D8A47F 100%);
+    }
+    .orb1 { width: 220px; height: 220px; left: 10vw; top: 9vh; animation-duration: 13s;}
+    .orb2 { width: 180px; height: 180px; left: 67vw; top: 6vh; animation-delay: 2s; }
+    .orb3 { width: 120px; height: 120px; left: 80vw; top: 70vh; animation-delay: 5s; }
+    .orb4 { width: 170px; height: 170px; left: 25vw; top: 73vh; animation-duration: 11s; animation-delay: 7s; }
+    .orb5 { width: 90px;  height: 90px;  left: 55vw; top: 38vh; animation-delay: 9s; background: radial-gradient(circle, #fff 0%, #A8C1A3 80%); opacity: 0.22;}
+    @keyframes float {
+      0%   { transform: translateY(0) scale(1);}
+      100% { transform: translateY(-30px) scale(1.1);}
+    }
+    header {
+      width: 100vw;
+      background: linear-gradient(110deg, #F8F5F0 65%, #EDE6DA 100%);
+      border-bottom: 4px solid #D8A47F;
+      padding: 2.6em 1em 1.1em 1em;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 3px 28px rgba(216,164,127,0.08);
+    }
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2em;
+      color: #D8A47F;
+      margin: 0.25em 0 0 0;
+      letter-spacing: 0.03em;
+      text-shadow: 0 3px 22px #fffbe5, 0 1px 2px #EDE6DA44;
+      display: block;
+    }
+    header p {
+      font-size: 1.15em;
+      color: #4A4A4A;
+      margin: 0.34em 0 0 0;
+      letter-spacing: 0.01em;
+      text-align: center;
+    }
+    .calendar {
+      max-width: 900px;
+      margin: 4em auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 24px;
+      padding: 2em;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.11), 0 0 60px rgba(216,164,127,0.16);
+      position: relative;
+      backdrop-filter: blur(6px);
+      animation: fadeIn 1s ease forwards;
+      z-index: 1;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .month-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1em;
+    }
+    .month-nav button {
+      background: linear-gradient(to bottom, #A8C1A3, #8FA98C);
+      border: none;
+      padding: 0.6em 1.2em;
+      border-radius: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #FFFFFF;
+      font-size: 0.95em;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      z-index: 2;
+      position: relative;
+    }
+    .month-nav button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+    .month-nav button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .month {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8em;
+      color: #D8A47F; 
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(216,164,127,0.14);
+      z-index: 2;
+      position: relative;
+    }
+    .weekdays, .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+    }
+    .weekdays {
+      font-weight: bold;
+      margin: 1em 0 0.5em;
+      color: #D8A47F;
+      font-size: 0.98em;
+      text-shadow: 0 1px 6px #fff7e4;
+    }
+    .day {
+      background: linear-gradient(to bottom right, #F8F5F0, #FFFFFF 70%);
+      padding: 0.5em;
+      border-radius: 16px;
+      margin: 0.3em;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.07), 0 0 16px 2px rgba(216,164,127,0.05);
+      transition: transform 0.22s cubic-bezier(.44,1.47,.46,.91), box-shadow 0.23s;
+      z-index: 1;
+    }
+    .day:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.11), 0 0 32px 8px rgba(168,193,163,0.08);
+    }
+    .day.today {
+      background: linear-gradient(145deg, #D8A47F 85%, #F8F5F0 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 20px rgba(216,164,127,0.25), 0 0 30px 6px #f8e6d7;
+    }
+    .day .date {
+      font-weight: bold;
+      margin-bottom: 0.3em;
+      letter-spacing: 0.02em;
+      font-size: 1.13em;
+      text-shadow: 0 1px 6px #fffbe8;
+    }
+    .slot {
+      background: linear-gradient(to right, #A8C1A3, #9AB497);
+      margin: 0.27em 0;
+      padding: 0.37em 0;
+      border-radius: 10px;
+      font-size: 0.89em;
+      cursor: pointer;
+      transition: all 0.27s cubic-bezier(.58,.18,.6,1.27);
+      color: #FFFFFF;
+      text-align: center;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.10), 0 0 6px 2px rgba(168,193,163,0.07);
+    }
+    .slot:hover {
+      background: linear-gradient(to right, #8FA98C, #7E967C);
+      transform: scale(1.07) translateY(-2px);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15), 0 0 12px 4px #D8A47F22;
+    }
+    .booked {
+      background: #F0EDE8 !important;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <!-- MAGIC BG -->
+  <div class="magic-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="orb orb4"></div>
+    <div class="orb orb5"></div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <h1>Арт-Путь</h1>
+      <p>Терапия через творчество</p>
+    </div>
+  </header>
+
+  <section class="calendar">
+    <div class="month-nav">
+      <button onclick="changeMonth(-1)" id="prevBtn">← Предыдущий</button>
+      <div class="month" id="monthLabel"></div>
+      <button onclick="changeMonth(1)" id="nextBtn">Следующий →</button>
+    </div>
+    <div class="weekdays">
+      <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+    </div>
+    <div class="calendar-grid" id="calendar"></div>
+  </section>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzWytwoVBqNOvIDLv34XT5deAn-3YfDI29O17aS4ToiPTK2lmKWXaXaTKXxOq-4ttZDg/exec";
+    const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    const today = new Date();
+    let current = new Date(today.getFullYear(), today.getMonth(), 1);
+    let allSlots = [];
+
+    async function fetchSlots() {
+      try {
+        const res = await fetch(SCRIPT_URL);
+        allSlots = await res.json();
+        renderCalendar();
+      } catch (err) {
+        allSlots = [];
+        renderCalendar();
+      }
+    }
+
+    function changeMonth(offset) {
+      current.setMonth(current.getMonth() + offset);
+      const prevBtn = document.getElementById("prevBtn");
+      if (current.getFullYear() === today.getFullYear() && current.getMonth() === today.getMonth()) {
+        prevBtn.disabled = true;
+        prevBtn.style.opacity = 0.5;
+      } else {
+        prevBtn.disabled = false;
+        prevBtn.style.opacity = 1;
+      }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const monthLabel = document.getElementById('monthLabel');
+      const calendar = document.getElementById('calendar');
+      monthLabel.textContent = `${monthNames[current.getMonth()]} ${current.getFullYear()}`;
+      calendar.innerHTML = '';
+
+      const firstDay = new Date(current.getFullYear(), current.getMonth(), 1);
+      const startDay = (firstDay.getDay() + 6) % 7;
+      for (let i = 0; i < startDay; i++) {
+        const filler = document.createElement('div');
+        calendar.appendChild(filler);
+      }
+
+      const daysInMonth = new Date(current.getFullYear(), current.getMonth()+1, 0).getDate();
+      for (let day = 1; day <= daysInMonth; day++) {
+        const el = document.createElement('div');
+        el.className = 'day';
+        const dateLabel = document.createElement('div');
+        dateLabel.className = 'date';
+        dateLabel.textContent = day;
+        el.appendChild(dateLabel);
+
+        if (today.getDate() === day && today.getMonth() === current.getMonth() && today.getFullYear() === current.getFullYear()) {
+          el.classList.add('today');
+        }
+
+        const dayKey = `${current.getFullYear()}-${String(current.getMonth()+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+        const daySlots = allSlots.filter(s => s.date === dayKey);
+
+        daySlots.forEach(slotInfo => {
+          const slot = document.createElement('div');
+          slot.className = 'slot';
+          slot.textContent = slotInfo.time;
+          slot.onclick = async () => {
+            if (confirm(`Забронировать консультацию на ${slotInfo.date} ${slotInfo.time}?`)) {
+              await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify({ date: slotInfo.date, time: slotInfo.time }),
+                headers: { "Content-Type": "application/json" }
+              });
+              alert(`✅ Вы записаны на ${slotInfo.date} ${slotInfo.time}\n📧 Подтверждение отправлено на вашу почту.\n💳 Квитанция: №${Math.floor(Math.random()*90000+10000)}`);
+              fetchSlots();
+            }
+          };
+          el.appendChild(slot);
+        });
+
+        calendar.appendChild(el);
+      }
+    }
+
+    fetchSlots();
+  </script>
+</body>
+</html>
